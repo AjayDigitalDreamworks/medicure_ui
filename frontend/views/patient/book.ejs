@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediCure - Book Appointment</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet" />
+
+  <style>
+    :root {
+      --primary-color: #377DFF;
+      --secondary-color: #4BB543;
+      --bg-light: #f5f9ff;
+      --card-bg: #ffffff;
+      --text-dark: #1e2a39;
+      --text-muted: #6c757d;
+      --border-radius: 16px;
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    body {
+      font-family: "Inter", "Segoe UI", sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 260px;
+      height: 100vh;
+      background: linear-gradient(180deg, #377dff 0%, #60a5fa 100%);
+      color: white;
+      position: fixed;
+      left: 0;
+      top: 0;
+      padding: 2rem 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+    }
+
+    .sidebar img {
+      max-width: 130px;
+      margin-bottom: 1.5rem;
+    }
+
+    .nav-link {
+      color: rgba(255, 255, 255, 0.85);
+      font-weight: 500;
+      border-radius: var(--border-radius);
+      margin: 0.3rem 0;
+      padding: 0.75rem 1rem;
+      transition: 0.3s;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      background-color: rgba(255, 255, 255, 0.2);
+      color: white !important;
+      transform: translateX(4px);
+    }
+
+    /* Main Area */
+    .main-content {
+      margin-left: 260px;
+      padding: 2rem;
+    }
+
+    .top-bar {
+      background-color: var(--card-bg);
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+      padding: 1rem 1.5rem;
+      margin-bottom: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .top-bar h5 {
+      font-weight: 600;
+    }
+
+    /* Booking Section */
+    .booking-section {
+      background-color: var(--card-bg);
+      border-radius: var(--border-radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 2rem;
+    }
+
+    .booking-section h1 {
+      font-size: 1.75rem;
+      color: var(--primary-color);
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .booking-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-column h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .form-select {
+      border-radius: var(--border-radius);
+      padding: 0.75rem;
+    }
+
+    .confirm-btn {
+      background-color: var(--primary-color);
+      color: white;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: var(--border-radius);
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .confirm-btn:hover {
+      background-color: #2f6de0;
+    }
+
+    /* Table */
+    .appointments-section {
+      background-color: var(--card-bg);
+      border-radius: var(--border-radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .appointments-section h2 {
+      font-size: 1.4rem;
+      color: var(--primary-color);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .table {
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      background-color: white;
+    }
+
+    .table thead {
+      background-color: #eaf2ff;
+      color: var(--text-dark);
+    }
+
+    .badge {
+      font-size: 0.9rem;
+      padding: 0.4rem 0.7rem;
+      border-radius: var(--border-radius);
+    }
+
+    .btn {
+      border-radius: var(--border-radius);
+      font-weight: 500;
+    }
+
+    @media (max-width: 992px) {
+      .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+        align-items: center;
+      }
+      .main-content {
+        margin-left: 0;
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="d-flex">
+    <!-- Sidebar -->
+    <nav class="sidebar">
+      <div>
+        <div class="text-center">
+          <img src="/images/logo.jpg" alt="MediCure Logo" />
+        </div>
+        <ul class="nav flex-column mt-4">
+          <li><a class="nav-link" href="/patient/dashboard"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a></li>
+          <li><a class="nav-link active" href="/patient/bookappointments"><i class="bi bi-calendar-check me-2"></i>Book Appointment</a></li>
+          <li><a class="nav-link" href="/patient/admission/list"><i class="bi bi-file-earmark-medical me-2"></i>Medical Records</a></li>
+          <li><a class="nav-link" href="/patient/admission"><i class="bi bi-person-plus me-2"></i>Admit Records</a></li>
+        </ul>
+      </div>
+      <div class="text-center mt-4">
+        <a href="/api/auth/logout" class="btn btn-outline-light w-100"><i class="bi bi-box-arrow-right me-2"></i>Logout</a>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content flex-grow-1">
+      <div class="top-bar">
+        <h5 class="mb-0">Book Appointment</h5>
+        <i class="bi bi-person-circle fs-4 text-muted"></i>
+      </div>
+
+      <!-- Book Appointment -->
+      <section class="booking-section">
+        <h1>Book a New Appointment</h1>
+        <p class="subtitle">Select your department, doctor, date, and time slot to schedule your consultation.</p>
+
+        <% if (msg) { %>
+        <div class="alert <%= msg.includes('Error') ? 'alert-danger' : msg.includes('Success') ? 'alert-success' : 'alert-info' %>">
+          <%= msg %>
+        </div>
+        <% } %>
+
+        <form action="/patient/book-appointment" method="POST">
+          <div class="booking-form">
+            <div class="form-column">
+              <h3>Select Department</h3>
+              <select id="departmentSelect" name="department" class="form-select" required>
+                <option value="">Choose Department</option>
+                <% const departments = [...new Set(doctor.map(doc => doc.department))]; departments.forEach(dept => { %>
+                  <option value="<%= dept %>"><%= dept %></option>
+                <% }) %>
+              </select>
+            </div>
+
+            <div class="form-column">
+              <h3>Choose Doctor</h3>
+              <select id="doctorContainer" name="doctor" class="form-select" required>
+                <option value="">Choose Doctor</option>
+              </select>
+            </div>
+
+            <div class="form-column">
+              <h3>Select Date</h3>
+              <select id="dateSelect" name="date" class="form-select" required>
+                <option value="">Choose Date</option>
+              </select>
+            </div>
+
+            <div class="form-column">
+              <h3>Select Time</h3>
+              <select id="timeSelect" name="time" class="form-select" required>
+                <option value="">Choose Time Slot</option>
+              </select>
+            </div>
+          </div>
+
+          <button id="confirmAppointment" class="confirm-btn">Confirm Appointment</button>
+        </form>
+      </section>
+
+      <!-- My Appointments -->
+      <section class="appointments-section">
+        <h2>My Appointments</h2>
+        <p class="subtitle">Overview of your upcoming, completed, and cancelled appointments.</p>
+
+        <div class="table-responsive">
+          <table class="table table-hover align-middle text-center">
+            <thead>
+              <tr>
+                <th>Doctor</th>
+                <th>Department</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% if (appointments && appointments.length > 0) { %>
+                <% appointments.forEach(appointment => { %>
+                  <tr>
+                    <td><%= appointment.doctor %></td>
+                    <td><%= appointment.department %></td>
+                    <td><%= new Date(appointment.date).toLocaleDateString() %></td>
+                    <td><%= appointment.time %></td>
+                    <td>
+                      <% if (appointment.status === "confirmed") { %>
+                        <span class="badge bg-info text-dark">Confirmed</span>
+                      <% } else if (appointment.status === "completed") { %>
+                        <span class="badge bg-success">Completed</span>
+                      <% } else { %>
+                        <span class="badge bg-danger"><%= appointment.status %></span>
+                      <% } %>
+                    </td>
+                    <td>
+                      <% if (appointment.status === "Pending") { %>
+                        <button class="btn btn-warning btn-sm">Cancel</button>
+                        <form action="/patient/appoint/<%= appointment._id %>/delete" method="post" class="d-inline">
+                          <button class="btn btn-danger btn-sm">Delete</button>
+                        </form>
+                      <% } else { %>
+                        <em>No actions</em>
+                      <% } %>
+                    </td>
+                  </tr>
+                <% }) %>
+              <% } else { %>
+                <tr><td colspan="6" class="text-muted">No appointments available.</td></tr>
+              <% } %>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const doctors = <%- JSON.stringify(doctor) %>;
+    const departmentSelect = document.getElementById('departmentSelect');
+    const doctorContainer = document.getElementById('doctorContainer');
+    const dateSelect = document.getElementById('dateSelect');
+    const timeSelect = document.getElementById('timeSelect');
+
+    departmentSelect.addEventListener('change', function () {
+      const selectedDept = this.value;
+      doctorContainer.innerHTML = '<option value="">Choose Doctor</option>';
+      if (selectedDept) {
+        const filtered = doctors.filter(doc => doc.department === selectedDept);
+        filtered.forEach(doc => {
+          const option = document.createElement('option');
+          option.value = doc.name;
+          option.textContent = doc.name;
+          doctorContainer.appendChild(option);
+        });
+      }
+    });
+
+// const dateSelect = document.getElementById('dateSelect');
+// const timeSelect = document.getElementById('timeSelect');
+
+doctorContainer.addEventListener('change', async function () {
+    const doctorName = this.value;
+
+    // Reset selects
+    dateSelect.innerHTML = `<option value="">Choose Date</option>`;
+    timeSelect.innerHTML = `<option value="">Choose Time Slot</option>`;
+
+    if (!doctorName) return;
+
+    // Get dates for selected doctor
+    try {
+        const response = await fetch(`/api/doctors/dates?doctorName=${doctorName}`);
+        const data = await response.json();
+
+        if (data.dates && data.dates.length > 0) {
+            data.dates.forEach(date => {
+                const option = document.createElement('option');
+                option.value = date;
+                option.textContent = date;
+                dateSelect.appendChild(option);
+            });
+        }
+    } catch (error) {
+        console.error("Error loading dates:", error);
+    }
+});
+
+dateSelect.addEventListener('change', async function () {
+    const doctorName = doctorContainer.value;
+    const selectedDate = this.value;
+
+    timeSelect.innerHTML = `<option value="">Choose Time Slot</option>`;
+
+    if (!doctorName || !selectedDate) return;
+
+    // Get time slots for selected doctor and date
+    try {
+        const response = await fetch(`/api/doctors/timeslots?doctorName=${doctorName}&date=${selectedDate}`);
+        const data = await response.json();
+
+        if (data.timeSlots && data.timeSlots.length > 0) {
+            data.timeSlots.forEach(time => {
+                const option = document.createElement('option');
+                option.value = time;
+                option.textContent = time;
+                timeSelect.appendChild(option);
+            });
+        } else {
+            const option = document.createElement('option');
+            option.value = '';
+            option.textContent = 'No available slots';
+            timeSelect.appendChild(option);
+        }
+    } catch (error) {
+        console.error("Error loading time slots:", error);
+    }
+});
+</script>
+</body>
+</html>
